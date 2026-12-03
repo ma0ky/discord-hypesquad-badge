@@ -1,45 +1,43 @@
 # 🏠 Discord HypeSquad Badge — Guide & Scripts
 
-> **English:** This repository contains scripts to join or leave a HypeSquad house on Discord via the browser console. For educational purposes only. Use at your own risk.
-
-> **Français :** Ce dépôt contient des scripts pour rejoindre ou quitter une maison HypeSquad sur Discord via la console navigateur. À des fins éducatives uniquement. Utilisation à vos risques et périls.
+> This repository contains scripts to join or leave a HypeSquad house on Discord via the browser console. For educational purposes only. Use at your own risk.
 
 ---
 
-## 📖 C'est quoi le badge HypeSquad ?
+## 📖 What is the HypeSquad badge?
 
-Le badge HypeSquad est un **badge cosmétique** affiché sur votre profil Discord. Il existe trois maisons :
+The HypeSquad badge is a **cosmetic badge** displayed on your Discord profile. There are three houses:
 
-| ID | Badge | Maison | Couleur | Description |
-|----|-------|--------|---------|-------------|
-| `1` | ![Bravery](https://cdn.jsdelivr.net/gh/merlinfuchs/discord-badges/PNG/hypesquad_bravery.png) | **Bravery** | Violet | Audacieux, aventurier, plein d'énergie |
-| `2` | ![Brilliance](https://cdn.jsdelivr.net/gh/merlinfuchs/discord-badges/PNG/hypesquad_brilliance.png) | **Brilliance** | Orange | Curieux, analytique, inventif |
-| `3` | ![Balance](https://cdn.jsdelivr.net/gh/merlinfuchs/discord-badges/PNG/hypesquad_balance.png) | **Balance** | Vert | Calme, réfléchi, bienveillant |
+| ID | Badge | House | Color | Description |
+|----|-------|-------|-------|-------------|
+| `1` | ![Bravery](https://cdn.jsdelivr.net/gh/merlinfuchs/discord-badges/PNG/hypesquad_bravery.png) | **Bravery** | Purple | Bold, adventurous, full of energy |
+| `2` | ![Brilliance](https://cdn.jsdelivr.net/gh/merlinfuchs/discord-badges/PNG/hypesquad_brilliance.png) | **Brilliance** | Orange | Curious, analytical, inventive |
+| `3` | ![Balance](https://cdn.jsdelivr.net/gh/merlinfuchs/discord-badges/PNG/hypesquad_balance.png) | **Balance** | Green | Calm, thoughtful, benevolent |
 
-> ℹ️ Depuis 2026, Discord a retiré l'onglet HypeSquad de l'interface officielle. Il n'est plus possible de rejoindre une maison via les paramètres normaux — d'où l'intérêt de ces scripts.
-
----
-
-## 🛠️ Pré-requis
-
-- Discord **version bureau** ou **navigateur web**
-- Accès à la **console développeur** (F12 → onglet *Console*)
-- Aucune extension, aucun token à copier-coller
-
-> ✅ Ces scripts utilisent l'API interne de Discord directement depuis votre session déjà connectée. **Votre token n'est jamais manipulé manuellement.**
+> ℹ️ Since 2026, Discord removed the HypeSquad tab from the official interface. It is no longer possible to join a house through normal settings — hence the purpose of these scripts.
 
 ---
 
-## 🚀 Rejoindre une maison (join.js)
+## 🛠️ Requirements
 
-1. Ouvrez Discord dans votre navigateur (ou activez les DevTools sur l'appli bureau)
-2. Appuyez sur **F12** → onglet **Console**
-3. Modifiez la valeur de `HOUSE` selon la maison voulue :
+- Discord **desktop app** or **web browser**
+- Access to the **developer console** (F12 → *Console* tab)
+- No extension, no token to copy-paste
+
+> ✅ These scripts use Discord's internal API directly from your already logged-in session. **Your token is never manually handled.**
+
+---
+
+## 🚀 Join a house (join.js)
+
+1. Open Discord in your browser (or enable DevTools on the desktop app)
+2. Press **F12** → **Console** tab
+3. Change the `HOUSE` value to the desired house:
    - `1` → Bravery 🟣
    - `2` → Brilliance 🟠
    - `3` → Balance 🟢
-4. Collez le contenu de `scripts/join.js` et appuyez sur **Entrée**
-5. Rafraîchissez la page — le badge apparaît sur votre profil
+4. Paste the contents of `scripts/join.js` and press **Enter**
+5. Refresh the page — the badge appears on your profile
 
 ```js
 (async () => {
@@ -50,7 +48,7 @@ Le badge HypeSquad est un **badge cosmétique** affiché sur votre profil Discor
 
   function getApi() {
     const m = Object.values(wpRequire.c).find(x => x?.exports?.Bo?.get);
-    if (!m) throw new Error("Module api introuvable — relance une fois Discord chargé");
+    if (!m) throw new Error("API module not found — try again once Discord is fully loaded");
     return m.exports.Bo;
   }
 
@@ -58,19 +56,19 @@ Le badge HypeSquad est un **badge cosmétique** affiché sur votre profil Discor
     const res = await getApi().post({ url: "/hypesquad/online", body: { house_id: HOUSE } });
     console.log("Status:", res.status);
   } catch (e) {
-    console.error("Échec", e.status, e.body);
+    console.error("Failed", e.status, e.body);
   }
 })();
 ```
 
 ---
 
-## 🗑️ Quitter une maison (leave.js)
+## 🗑️ Leave a house (leave.js)
 
-1. Ouvrez Discord dans votre navigateur
-2. Appuyez sur **F12** → onglet **Console**
-3. Collez le contenu de `scripts/leave.js` et appuyez sur **Entrée**
-4. Rafraîchissez la page
+1. Open Discord in your browser
+2. Press **F12** → **Console** tab
+3. Paste the contents of `scripts/leave.js` and press **Enter**
+4. Refresh the page
 
 ```js
 (async () => {
@@ -79,7 +77,7 @@ Le badge HypeSquad est un **badge cosmétique** affiché sur votre profil Discor
 
   function getApi() {
     const m = Object.values(wpRequire.c).find(x => x?.exports?.Bo?.get);
-    if (!m) throw new Error("Module api introuvable — relance une fois Discord chargé");
+    if (!m) throw new Error("API module not found — try again once Discord is fully loaded");
     return m.exports.Bo;
   }
 
@@ -87,44 +85,44 @@ Le badge HypeSquad est un **badge cosmétique** affiché sur votre profil Discor
     const res = await getApi().del({ url: "/hypesquad/online" });
     console.log("Status:", res.status);
   } catch (e) {
-    console.error("Échec", e.status, e.body);
+    console.error("Failed", e.status, e.body);
   }
 })();
 ```
 
 ---
 
-## ⚠️ Sécurité & Responsabilité
+## ⚠️ Security & Disclaimer
 
-### 🔴 Self-XSS — Le risque principal
+### 🔴 Self-XSS — The main risk
 
-**Ne collez jamais un code dans votre console si vous ne savez pas ce qu'il fait.**
+**Never paste code into your console if you don't know what it does.**
 
-C'est la technique la plus utilisée pour **voler des comptes Discord** :
-1. Quelqu'un vous promet un badge, du Nitro gratuit, ou un avantage quelconque
-2. Il vous demande de coller un code dans la console (F12)
-3. Ce code **vole votre token d'authentification** et donne le contrôle total de votre compte à l'attaquant
+This is the most common technique used to **steal Discord accounts**:
+1. Someone promises you a badge, free Nitro, or some other perk
+2. They ask you to paste a code into the console (F12)
+3. That code **steals your authentication token** and gives the attacker full control of your account
 
-> 💡 Ce type d'attaque s'appelle du **Self-XSS** (Cross-Site Scripting auto-infligé). Ce n'est pas une faille de Discord — c'est de l'**ingénierie sociale** qui exploite la confiance de l'utilisateur.
+> 💡 This type of attack is called **Self-XSS** (self-inflicted Cross-Site Scripting). It is not a Discord vulnerability — it is **social engineering** that exploits the user's trust.
 
-### 🟡 Violation des CGU Discord
+### 🟡 Discord ToS Violation
 
-L'automatisation via la console est **contraire aux Conditions Générales d'Utilisation de Discord**. L'utilisation de ces scripts peut entraîner :
-- Un avertissement sur votre compte
-- Une suspension temporaire ou permanente
+Automation via the console is **against Discord's Terms of Service**. Using these scripts may result in:
+- A warning on your account
+- A temporary or permanent suspension
 
-**Vous utilisez ces scripts à vos propres risques.**
+**You use these scripts at your own risk.**
 
-### 🟢 Pourquoi ce repo existe
+### 🟢 Why this repo exists
 
-Ce dépôt a une vocation **éducative et préventive** :
-- Comprendre comment fonctionnent ces scripts pour ne pas se faire piéger
-- Sensibiliser au risque du Self-XSS sur Discord et les plateformes web en général
-- Montrer qu'un code "inoffensif en apparence" peut cacher une intention malveillante
+This repository has an **educational and preventive** purpose:
+- Understand how these scripts work so you don't get tricked
+- Raise awareness of the Self-XSS risk on Discord and web platforms in general
+- Show that code that "looks harmless" can hide malicious intent
 
 ---
 
-## 🔗 Sources & Références
+## 🔗 Sources & References
 
 - [Discord Developer Documentation](https://discord.com/developers/docs)
 - [OWASP — Self-XSS](https://owasp.org/www-community/attacks/Self-XSS)
@@ -132,9 +130,9 @@ Ce dépôt a une vocation **éducative et préventive** :
 
 ---
 
-## ⚖️ Licence
+## ⚖️ License
 
-Ce projet est partagé à des fins **éducatives uniquement**.  
-L'auteur décline toute responsabilité en cas d'utilisation abusive ou de violation des CGU Discord.
+This project is shared for **educational purposes only**.  
+The author takes no responsibility for misuse or violation of Discord's Terms of Service.
 
 > *"With great power comes great responsibility."*
