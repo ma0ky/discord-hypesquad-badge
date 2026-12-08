@@ -125,7 +125,7 @@ This repository has an **educational and preventive** purpose:
 ## 🔗 Sources & References
 
 - [Discord Developer Documentation](https://discord.com/developers/docs)
-- [OWASP — Self-XSS](https://owasp.org/www-community/attacks/Self-XSS)
+- [OWASP — XSS](https://community.owasp.org/attacks/xss/)
 - [Discord Terms of Service](https://discord.com/terms)
 
 ---
