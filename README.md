@@ -1,5 +1,14 @@
 # 🏠 Discord HypeSquad Badge — Guide & Scripts
-
+> [!WARNING]
+> **This method no longer works (December 2026).**
+> Discord has blocked the `/hypesquad/online` endpoint: running `join.js` now
+> returns `405 Method Not Allowed`. It is no longer possible to join or switch
+> HypeSquad houses, by script or otherwise.
+>
+> The HypeSquad program itself was shut down in September 2025. Users who
+> already have a house badge keep it as a "legacy" badge.
+>
+> This repository is archived and kept for reference only.
 > This repository contains scripts to join or leave a HypeSquad house on Discord via the browser console. For educational purposes only. Use at your own risk.
 
 ---
