@@ -38,6 +38,7 @@ The HypeSquad badge is a **cosmetic badge** displayed on your Discord profile. T
 ---
 
 ## 🚀 Join a house (join.js)
+> ❌ **No longer working**: see the warning at the top of this README.
 
 1. Open Discord in your browser (or enable DevTools on the desktop app)
 2. Press **F12** → **Console** tab
@@ -73,6 +74,7 @@ The HypeSquad badge is a **cosmetic badge** displayed on your Discord profile. T
 ---
 
 ## 🗑️ Leave a house (leave.js)
+> ❌ **No longer working**: see the warning at the top of this README.
 
 1. Open Discord in your browser
 2. Press **F12** → **Console** tab
